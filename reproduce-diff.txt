@@ -1,0 +1,34 @@
+Reproduction diff summary — 2026-12-11T19:22:49Z
+Method: ./reproduce.sh ../sphincs (SPHINCS-Parameters @ b84af7a), shipped results/ preserved as results-orig/.
+Interrupted pieces rerun serially after a runtime restart; nmax=3 figures via fn_nmax3_stream.py (storage-only variant, validated byte-identical at nmax=2).
+val_exact.py: interrupted by session restart at 6/36 lines, all completed lines match shipped numbers (dev check; paper exact-validation covered by ring_exact.txt + val5/val6). conv.py rerun completed: all 6 lines match shipped numbers (timing annotations only differ).
+
+IDENTICAL        check.txt
+TIMING-ONLY (non-timing diff lines: 0)  chk_win.txt
+TIMING-ONLY (non-timing diff lines: 0)  chk_win2.txt
+TIMING-ONLY (non-timing diff lines: 0)  chk_win3.txt
+IDENTICAL        codes.txt
+IDENTICAL        compare_bgs.txt
+TIMING-ONLY (non-timing diff lines: 0)  conv.txt
+TIMING-ONLY (non-timing diff lines: 0)  envelope.txt
+IDENTICAL        final_nums.txt
+IDENTICAL        mult.txt
+IDENTICAL        ring_exact.txt
+IDENTICAL        ring_is.txt
+TIMING-ONLY (non-timing diff lines: 0)  ring_mc.txt
+TIMING-ONLY (non-timing diff lines: 0)  ring_opt_1x.txt
+IDENTICAL        ring_opt_2x.txt
+IDENTICAL        ring_opt_8x.txt
+IDENTICAL        ring_selftest.txt
+IDENTICAL        shrincs_search2_1x.txt
+IDENTICAL        shrincs_search2_2x.txt
+IDENTICAL        shrincs_search2_8x.txt
+IDENTICAL        shrincs_search_1x.txt
+IDENTICAL        shrincs_search_2x.txt
+TIMING-ONLY (non-timing diff lines: 0)  val2.txt
+TIMING-ONLY (non-timing diff lines: 0)  val3.txt
+TIMING-ONLY (non-timing diff lines: 0)  val4.txt
+IDENTICAL        val5.txt
+TIMING-ONLY (non-timing diff lines: 0)  val6.txt
+PARTIAL (6/36 lines, all match)  val_exact.txt
+TIMING-ONLY (non-timing diff lines: 0)  validate.txt

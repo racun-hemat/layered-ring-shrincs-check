@@ -1,0 +1,23 @@
+SHA256_Transform compressions: 33500000 in 3.008 s = 11136088 comp/s (single thread)
+checksum h0=07dec362
+draft sign                1707229 comp -> 0.1533 s
+ring 1x sign              1682902 comp -> 0.1511 s
+ring 1x (3 tracked)       1702437 comp -> 0.1529 s
+BGS-CC sign               1657174 comp -> 0.1488 s
+ring 8x sign             13435055 comp -> 1.2064 s
+ring 8x build only        3718486 comp -> 0.3339 s
+draft verify                 1578 comp -> 0.0001 s
+ring 8x verify               1570 comp -> 0.0001 s
+ring 1x verify               1406 comp -> 0.0001 s
+=====
+params m=16381 D=44 c=4 g=5 E=8
+build: 3718486 hash calls in 0.434 s (model: 3718486)
+sign (excl. build & retries): 108 calls in 0.0000 s; sig values=59 size=948 bytes
+verify: 307 calls in 0.0000 s (model verify=309)
+retry encoder: 21150000 tries in 2.000 s = 10574444 tries/s -> 43141 tries 0.004 s ; 707843 tries 0.067 s ; 105127 tries 0.010 s
+=====
+params m=1019 D=44 c=6 g=5 E=12
+build: 323022 hash calls in 0.038 s (model: 323022)
+sign (excl. build & retries): 163 calls in 0.0000 s; sig values=55 size=884 bytes
+verify: 426 calls in 0.0000 s (model verify=429)
+retry encoder: 21150000 tries in 2.001 s = 10571323 tries/s -> 43141 tries 0.004 s ; 707843 tries 0.067 s ; 105127 tries 0.010 s
