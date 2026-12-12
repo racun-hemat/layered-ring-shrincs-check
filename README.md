@@ -1,6 +1,6 @@
 # Layered-ring SHRINCS check — reproduction, measured signing time, coverage gap, malleability
 
-Pathways Lead: (filed after this repo; see commit history) · Bounty: AIBTC mxe6ozujb0b8ef939a26 ·
+Pathways Lead: lead_0mxjtwsekea2ab61ce110897b · Bounty: AIBTC mxe6ozujb0b8ef939a26 ·
 Subject: Bram Cohen, *A Layered-Ring Few-Time Signature for Stateless
 Hash-Based Signatures* (2026-12-06), github.com/bramcohen/layered-ring-hash-signatures;
 cost model BlockstreamResearch/SPHINCS-Parameters @ b84af7a.
