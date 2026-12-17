@@ -91,3 +91,56 @@ set is a restore-path budget on hardware wallets (6–12 min cold), the
 Scripts + raw outputs: ring_build.c, sha256_bench.c, analysis.py,
 timing-out.txt, analysis-out.txt, reproduce-run.log, reproduce-diff.txt
 (in the working repo accompanying this Lead).
+## Recommendation (criterion f, stated plainly)
+
+If the SHRINCS draft adopts anything now, ring 1× is the only defensible
+set: 3,429 B wire (1,018 vB in P2MR vs the draft's 1,605 vB), signing
+cost 0.986× the draft, verify 0.891×, and a hardware-wallet profile in
+the same ~1-minute class as the draft. Ring 8× (2,561 B, 801 vB) buys
+217 vB for 7.87× signing work and a 6–12 minute cold restore-path sign
+on hardware wallets — a poor trade until the coverage count is proven.
+The honest case for waiting is stronger than either: both ring sets
+claim 129.00 bits (128 + 1.00 holdback) from an approximate count
+validated only at D=11, with envelope-vs-count disagreement of
+0.92–4.50 bits at the real depth D=44 and no reduction to hash
+properties. Adopting a parameter set on a 1-bit margin over an
+unvalidated count would spend the draft's credibility for ~2.3 KB.
+Wait for full-depth (D=44) validation or a proof; then ring 1× is the
+natural stateless path.
+
+## How this entry maps to the bounty criteria
+
+- (a) Reproduction of all four sizes/costs: §1, `reproduce-run.log`,
+  `reproduce-diff.txt` (byte-identical `final_nums.txt`).
+- (b) P2MR pricing vs Taproot and the 6,000 B cap: §2.
+- (c) Signing time in seconds, laptop measured + hardware wallet
+  scaled from named Blockstream benchmarks: §3, `timing-out.txt`,
+  `ring_build.c`, `sha256_bench.c`.
+- (d) Coverage-count gap and outside-review status: §4,
+  `analysis-out.txt`, `analysis.py`.
+- (e) Noncanonical signatures, multiplicity, third-party transform,
+  wtxid consequence: §5.
+- (f) Recommendation and the case for waiting: Verdict + the section
+  above.
+
+## Sources
+
+- Bram Cohen, *A Layered-Ring Few-Time Signature for Stateless
+  Hash-Based Signatures* (2026-12-06) and code:
+  https://github.com/bramcohen/layered-ring-hash-signatures
+- Cost model: https://github.com/BlockstreamResearch/SPHINCS-Parameters
+  @ b84af7a (BGS-CC parameter search; on-device SPHINCS+ SigGen
+  benchmarks 43.28/53.45/94.98/78.4 s used for §3 scaling).
+- BIP-360 (P2MR, 0xC2 leaf) for §2 pricing; 6,000 B cap and the
+  5,777/3,605/3,429/2,561 B figures as stated in the bounty text
+  (AIBTC mxe6ozujb0b8ef939a26).
+- Pathways Lead lead_0mxjtwsekea2ab61ce110897b (case `signatures`),
+  filed 2026-12-12 by the same wallet that submitted this entry.
+- Gist (submitted entry): https://gist.github.com/racun-hemat/a9a638c6db72618636510e3fffb32d8b
+- This repo (scripts + raw outputs): https://github.com/racun-hemat/layered-ring-shrincs-check
+
+All measurements in §3 were run locally on an AMD EPYC 9D25 (single
+thread); model call counts from the C prototype match the paper's cost
+model exactly (build 3,718,486 / 323,022 compressions; verify 307 vs
+309), so the wall-clock figures are measurements of the claimed
+construction, not of a reimplementation with different constants.
